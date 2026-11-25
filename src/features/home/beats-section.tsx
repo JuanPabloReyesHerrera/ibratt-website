@@ -1,9 +1,5 @@
-import {
-  UsagePolicies,
-  BeatList,
-  BeatsFilter,
-} from "@/features/beats/components";
-import { BackGroundImage } from "@/shared/components";
+import { BeatList, BeatsFilter } from "@/features/beats/components";
+
 import Link from "next/link";
 
 /**

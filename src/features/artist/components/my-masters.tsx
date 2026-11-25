@@ -10,7 +10,7 @@ import {
 } from "@/components/ui";
 
 import { cn } from "@/lib/utils";
-import { DownloadButton } from "@/components/ui/dowload-button";
+import { DownloadButton } from "@/shared/components/dowload-button";
 import { Master } from "@/shared/types";
 
 type MyMasterItemProps = {

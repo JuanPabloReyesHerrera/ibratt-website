@@ -3,7 +3,7 @@ export * from "./button";
 export * from "./table";
 export * from "./slider";
 export * from "./toggle-group";
-export * from "./dowload-button";
+export * from "../../shared/components/dowload-button";
 export * from "./separator";
 export * from "./scroll-area";
 export * from "./card";

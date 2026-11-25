@@ -75,6 +75,17 @@ export function BeatList() {
               `}
                 style={{ animationDelay: `${i * 75}ms` }}
               >
+                {/* Play button */}
+                <div className="w-8 shrink-0 flex justify-center">
+                  <PlayButton
+                    variant="ghost"
+                    strokeWidth={2}
+                    size={8}
+                    svgSize={6}
+                    onClick={() => handlePlay(name)}
+                    isPlaying={playing}
+                  />
+                </div>
                 {/* Número de track — Cormorant italic */}
                 <span
                   className="w-6 shrink-0 text-center text-[11px] select-none transition-colors duration-200"
@@ -150,18 +161,6 @@ export function BeatList() {
                 >
                   {genre}
                 </span>
-
-                {/* Play button */}
-                <div className="w-8 shrink-0 flex justify-center">
-                  <PlayButton
-                    variant="ghost"
-                    strokeWidth={1}
-                    size={8}
-                    svgSize={6}
-                    onClick={() => handlePlay(name)}
-                    isPlaying={playing}
-                  />
-                </div>
 
                 {/* Buy button */}
                 <div className="w-16 flex justify-end shrink-0">
