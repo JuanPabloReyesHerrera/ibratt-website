@@ -34,13 +34,8 @@ type PlayerButtonProps = {
   svgSize?: 6 | 8 | 10 | 14 | 16 | 20;
   className?: string;
   variant?:
-    | "default"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "destructive"
-    | "link";
-  isPlaying?: any;
+    "default" | "outline" | "secondary" | "ghost" | "destructive" | "link";
+  isPlaying?: boolean;
   strokeWidth?: number;
 };
 
@@ -127,9 +122,6 @@ export function PlayerButton({
  * PlayButton
  * Botón inteligente que alterna entre Play y Pause según el estado isPlaying.
  * Mostrará ícono de pausa si está reproduciendo, Play si está parado.
- *
- * ⚠️ BUG DETECTADO: En la línea de Play, dice {children} sin llaves
- * Debería ser {children} entre las etiquetas Play, no como string
  */
 export function PlayButton({
   size = 10,

@@ -40,7 +40,6 @@ export function ExpandedAudioPlayer({ wavesurfer }: { wavesurfer: ReactNode }) {
     usePlayerStore(
       useShallow((state) => ({
         currentIndex: state.currentIndex,
-        setPlaylist: state.setPlaylist,
         playlist: state.playlist,
         currentTime: state.currentTime,
         duration: state.duration,
@@ -49,15 +48,17 @@ export function ExpandedAudioPlayer({ wavesurfer }: { wavesurfer: ReactNode }) {
       })),
     );
 
-  // Obtiene el beat actual y desestructura propiedades
+  // Obtiene el beat actual
   const currentBeat = playlist[currentIndex];
-  const { cover, name, genre, bpm, key, id } = currentBeat;
 
   /**
    * Fallback: si el beat no existe todavía (undefined),
-   * retorna un estado de carga
+   * retorna un estado de carga. Debe ir ANTES de desestructurar:
+   * con la playlist vacía, desestructurar undefined rompe el render.
    */
   if (!currentBeat) return <LoadingSkeleton />;
+
+  const { cover, name, genre, bpm, key, id } = currentBeat;
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-start">

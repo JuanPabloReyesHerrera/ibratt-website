@@ -29,7 +29,7 @@ export function BeatsSection() {
             <h2
               className="leading-none text-white uppercase transition-opacity duration-200 hover:opacity-75"
               style={{
-                fontFamily: "'Bebas Neue', 'Anton', 'Impact', sans-serif",
+                fontFamily: "var(--font-bebas), 'Impact', sans-serif",
                 fontSize: "clamp(3rem, 12vw, 7rem)",
                 letterSpacing: "0.04em",
               }}

@@ -1,10 +1,20 @@
 import Link from "next/link";
-import { NAV_BAR_CATEGORIES } from "../core/constants";
+import { buildNavCategories } from "../core/constants";
 import { siteConfig } from "@/config/site";
 import { PhoneNavBar, DesktopNavBar } from ".";
 import { Button } from "@/components/ui";
+import { getSession } from "@/features/auth/auth.guards";
+import { getPanelPath } from "@/features/auth/core/roles";
 
-export function NavBar() {
+export async function NavBar() {
+  // Sesión de la petición actual: decide si mostrar Login, Mi panel y Salir
+  const session = await getSession();
+  const account = {
+    isLoggedIn: session !== null,
+    panelPath: getPanelPath(session?.role ?? null),
+  };
+  const categories = buildNavCategories(account);
+
   return (
     <header className="dark fixed top-0 bg-gray-950 h-navbar w-full grid grid-cols-2 sm:grid-cols-3 z-50 px-4">
       <Button
@@ -18,9 +28,9 @@ export function NavBar() {
         </Link>
       </Button>
 
-      <DesktopNavBar categories={NAV_BAR_CATEGORIES} />
+      <DesktopNavBar categories={categories} />
 
-      <PhoneNavBar categories={NAV_BAR_CATEGORIES} />
+      <PhoneNavBar categories={categories} showSignOut={account.isLoggedIn} />
     </header>
   );
 }

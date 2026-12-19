@@ -1,7 +1,7 @@
 "use client";
 
 import { Separator } from "@/components/ui/separator";
-import { DownloadButton } from "@/shared/components/dowload-button";
+import { DownloadButton } from "@/shared/components";
 import { Button } from "@/components/ui/button";
 import { MessageSquareMore } from "lucide-react";
 import { cn } from "@/lib/utils";

@@ -17,13 +17,12 @@ import { BuyButton, PlayButton } from "@/shared/components";
 import { BeatCover } from "./ui/beat-cover";
 import { useBeatPlayer } from "../hooks/use-beat-player";
 import { LoadingSkeleton } from "@/shared/components/loading-skeleton";
+import { getBuyLabel } from "../core/format";
 
 export function BeatPlaying() {
   const { currentIndex, playlist } = usePlayerStore(
     useShallow((state) => ({
-      togglePlay: state.togglePlay,
       currentIndex: state.currentIndex,
-      isPlaying: state.isPlaying,
       playlist: state.playlist,
     })),
   );
@@ -35,8 +34,7 @@ export function BeatPlaying() {
     return <LoadingSkeleton />;
   }
 
-  const { cover, name, key, bpm, genre, price, audioUrl, moods, id } =
-    currentBeat;
+  const { cover, name, key, bpm, genre, moods, id } = currentBeat;
   return (
     <div className="flex items-center h-[45dvh] w-dvw overflow-hidden">
       <BackGroundImage cover={cover} name={name} />
@@ -61,8 +59,8 @@ export function BeatPlaying() {
                 <CardTitle className="h-full flex flex-col justify-between">
                   <PlayButton
                     variant="destructive"
-                    isPlaying={isThisBeatPlaying(name)}
-                    onClick={() => handlePlay(name)}
+                    isPlaying={isThisBeatPlaying(id)}
+                    onClick={() => handlePlay(id)}
                   />
                   {name}
                 </CardTitle>
@@ -82,20 +80,9 @@ export function BeatPlaying() {
             <CardAction>
               <BuyButton
                 variant="destructive"
-                label={price}
-                product={{
-                  id: name,
-                  type: "beat",
-                  title: name,
-                  coverUrl: cover,
-                  audioUrl: audioUrl,
-                  metadata: {
-                    key: key,
-                    bpm: bpm,
-                    genre: genre,
-                  },
-                }}
-              ></BuyButton>
+                label={getBuyLabel(currentBeat)}
+                href={`/beats/${id}`}
+              />
             </CardAction>
           </CardHeader>
           <CardFooter className="bg-transparent justify-between p-2 md:p-3">

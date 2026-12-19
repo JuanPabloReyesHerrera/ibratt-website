@@ -1,17 +1,18 @@
 import { Checkout } from "@/features/checkout/components/checkout";
+import { getSession } from "@/features/auth/auth.guards";
 
-type CheckoutPageProps = {
-  searchParams: Promise<{ productId: string; licenseId: string }>;
+export const metadata = {
+  title: "Checkout",
+  robots: { index: false, follow: false },
 };
 
-export default async function CheckoutPage({
-  searchParams,
-}: CheckoutPageProps) {
-  const { productId, licenseId } = await searchParams;
+export default async function CheckoutPage() {
+  // La sesión decide si se muestra el paso de cuenta o el de finalizar
+  const session = await getSession();
 
   return (
     <div>
-      <Checkout productId={productId} licenseId={licenseId} />
+      <Checkout userEmail={session?.user.email ?? null} />
     </div>
   );
 }

@@ -46,7 +46,7 @@ export function DrawerAudioPlayer({ beats }: { beats: Beat[] }) {
    */
   useEffect(() => {
     if (playlist.length === 0) setPlaylist(beats);
-  }, [setPlaylist, playlist.length]);
+  }, [setPlaylist, playlist.length, beats]);
 
   return (
     <Drawer.Root

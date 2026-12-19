@@ -10,7 +10,7 @@ import {
 } from "@/components/ui";
 
 import { cn } from "@/lib/utils";
-import { DownloadButton } from "@/shared/components/dowload-button";
+import { DownloadButton } from "@/shared/components";
 import { Master } from "@/shared/types";
 
 type MyMasterItemProps = {
@@ -22,7 +22,7 @@ type MyMastersProps = {
 };
 
 function MyMasterItem({ master }: MyMasterItemProps) {
-  const { name, isPay, released, wav, mp3, key, bpm } = master;
+  const { name, isPay, released, wav, key, bpm } = master;
 
   function handleDownload() {
     return null;

@@ -28,15 +28,27 @@ import type { NavBarCategory } from "../core/types";
 import { SocialsMediasButtons } from "@/shared/components";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui";
+import { SignOutButton } from "@/features/auth/components/sign-out-button";
 
-type PhoneNavBarProps = { categories: NavBarCategory[] };
+type PhoneNavBarProps = {
+  categories: NavBarCategory[];
+  // true si hay sesión: muestra el botón "Salir"
+  showSignOut?: boolean;
+};
 
-export function PhoneNavBar({ categories }: PhoneNavBarProps) {
+export function PhoneNavBar({
+  categories,
+  showSignOut = false,
+}: PhoneNavBarProps) {
   return (
     <>
-      {/* Ícono de audio: visible solo en pantallas sm+ (escritorio) */}
+      {/* Escritorio (sm+): botón Salir si hay sesión, si no el ícono de audio */}
       <div className="hidden sm:flex items-center justify-end h-full">
-        <AudioLines className="size-8 text-ring " />
+        {showSignOut ? (
+          <SignOutButton />
+        ) : (
+          <AudioLines className="size-8 text-ring " />
+        )}
       </div>
 
       {/* Sheet (drawer) del menú móvil */}
@@ -80,6 +92,9 @@ export function PhoneNavBar({ categories }: PhoneNavBarProps) {
                   </Link>
                 </SheetClose>
               ))}
+              {showSignOut && (
+                <SignOutButton className="justify-start p-2 text-lg h-auto" />
+              )}
             </nav>
           </div>
 

@@ -31,6 +31,7 @@ const INITIAL_FIELDS: ContactFormData = {
   email: "",
   subject: "general",
   message: "",
+  website: "",
 };
 
 // Clases base que replican el estilo del componente Input de shadcn
@@ -74,7 +75,7 @@ export function ContactForm() {
   const isDisabled = isPending || isSuccess;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="relative space-y-4">
       {/* Fila: Nombre + Email */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
@@ -109,6 +110,23 @@ export function ContactForm() {
             disabled={isDisabled}
           />
         </div>
+      </div>
+
+      {/* Honeypot anti-spam: oculto para personas, los bots lo llenan */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 overflow-hidden"
+      >
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={fields.website}
+          onChange={handleChange}
+        />
       </div>
 
       {/* Selector de asunto */}

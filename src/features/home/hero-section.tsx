@@ -1,6 +1,5 @@
 import { siteConfig } from "@/config/site";
 import { HeroSocialMedia, YoutubeCarousel } from "./components";
-import { Overlay } from "@/shared/components";
 
 type HeroSectionProps = {
   youtubeVideos: string[];
@@ -47,7 +46,7 @@ export function HeroSection({ youtubeVideos }: HeroSectionProps) {
           <h1
             className="leading-[0.86] text-white uppercase"
             style={{
-              fontFamily: "'Bebas Neue', 'Anton', 'Impact', sans-serif",
+              fontFamily: "var(--font-bebas), 'Impact', sans-serif",
               fontSize: "clamp(4.5rem, 22vw, 10rem)",
               letterSpacing: "-0.01em",
               animation: "heroFadeUp 0.65s ease-out 0.18s both",
@@ -65,7 +64,7 @@ export function HeroSection({ youtubeVideos }: HeroSectionProps) {
             <p
               className="text-white/45"
               style={{
-                fontFamily: "'Cormorant Garamond', 'Georgia', serif",
+                fontFamily: "var(--font-cormorant), Georgia, serif",
                 fontSize: "clamp(0.85rem, 1.8vw, 1rem)",
                 fontStyle: "italic",
               }}

@@ -4,7 +4,7 @@ export const ROUTES = {
   checkout: "/checkout",
 } as const;
 
-import { NavBarCategory } from "./types";
+import { NavAccount, NavBarCategory } from "./types";
 
 export const NAV_BAR_CATEGORIES: NavBarCategory[] = [
   { title: "Inicio", link: "/" },
@@ -27,10 +27,21 @@ export const NAV_BAR_CATEGORIES: NavBarCategory[] = [
     ],
   },
   { title: "Contacto", link: "/contact" },
-  { title: "Plataformas", link: "/plataformas" },
+  // Sección de Spotify en el inicio (no existe una página /plataformas)
+  { title: "Plataformas", link: "/#Spotify-Section" },
   //{ title: "Galeria", link: "/galeria" },
-  {
-    title: "Login",
-    link: "/login",
-  },
 ];
+
+// Agrega "Login" o "Mi panel" según la sesión
+export function buildNavCategories(account: NavAccount): NavBarCategory[] {
+  if (!account.isLoggedIn) {
+    return [...NAV_BAR_CATEGORIES, { title: "Login", link: "/login" }];
+  }
+  if (account.panelPath) {
+    return [
+      ...NAV_BAR_CATEGORIES,
+      { title: "Mi panel", link: account.panelPath },
+    ];
+  }
+  return NAV_BAR_CATEGORIES;
+}

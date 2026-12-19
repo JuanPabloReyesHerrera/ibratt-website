@@ -53,6 +53,9 @@
   --font-heading: var(--font-sans);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Tipografías "Underground Luxury" (cargadas con next/font en app/layout.tsx) */
+  --font-display: var(--font-bebas), "Impact", sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

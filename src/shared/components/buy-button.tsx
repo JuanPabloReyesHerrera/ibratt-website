@@ -1,49 +1,39 @@
-"use client";
-
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import {
-  useCheckoutStore,
-  type ProductItem,
-} from "@/features/checkout/store/checkout.store";
 
 type Props = {
-  product: ProductItem;
+  // Página donde se elige la licencia (normalmente /beats/[id])
+  href: string;
   label?: string;
   className?: string;
   variant?: "default" | "destructive" | "outline" | "ghost";
-  href?: string;
 };
 
+/**
+ * Botón de compra: lleva a la página del producto para elegir la licencia.
+ * Es un <Link> para que Next prefetchee la página y funcione sin JS.
+ */
 export function BuyButton({
-  product,
+  href,
   label,
   className,
   variant = "default",
-  href = "/checkout",
 }: Props) {
-  const router = useRouter();
-  const { setProduct, setStep } = useCheckoutStore();
-
-  function handleBuy() {
-    setProduct(product);
-    setStep("summary"); // siempre empieza desde el principio
-    router.push(href);
-  }
-
   return (
     <Button
+      asChild
       variant={variant}
-      onClick={handleBuy}
       className={cn(
         variant === "default" &&
           "bg-amber-300 hover:bg-amber-300/80 text-zinc-950 font-semibold",
         className,
       )}
     >
-      {label ?? <ShoppingCart className="w-4 h-4" />}
+      <Link href={href} aria-label={label ? `Comprar: ${label}` : "Comprar"}>
+        {label ?? <ShoppingCart className="w-4 h-4" />}
+      </Link>
     </Button>
   );
 }

@@ -1,3 +1,3 @@
 export * from "./checkout-auth-step";
 export * from "./order-confirmation";
-export * from "./payment-form";
+export * from "./whatsapp-order-step";

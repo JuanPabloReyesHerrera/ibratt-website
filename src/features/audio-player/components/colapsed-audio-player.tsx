@@ -16,7 +16,6 @@ import { Slider } from "@/components/ui";
 
 import { usePlayerStore } from "@/features/audio-player/store/player-store";
 import { useShallow } from "zustand/shallow";
-import { formatDuration } from "@/lib/utils";
 import {
   PlayerOptionsButton,
   AudioPlayerButtons,

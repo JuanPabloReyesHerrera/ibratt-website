@@ -15,22 +15,22 @@ export function useBeatPlayer() {
     );
 
   // Si el beat que tocaron ya es el actual → pausa/reanuda
-  // Si es uno diferente → búscalo en la playlist y reprodúcelo
-  function handlePlay(beatName: string) {
+  // Si es uno diferente → búscalo en la playlist (por id) y reprodúcelo
+  function handlePlay(beatId: string) {
     if (!playlist.length) return;
 
-    if (beatName === playlist[currentIndex].name) {
+    if (beatId === playlist[currentIndex]?.id) {
       togglePlay();
     } else {
-      const index = playlist.findIndex((beat) => beat.name === beatName);
+      const index = playlist.findIndex((beat) => beat.id === beatId);
       if (index === -1) return;
       playBeat(index);
     }
   }
 
   // Devuelve true solo si este beat específico está sonando ahora mismo
-  function isThisBeatPlaying(beatName: string) {
-    return beatName === playlist[currentIndex]?.name && isPlaying;
+  function isThisBeatPlaying(beatId: string) {
+    return beatId === playlist[currentIndex]?.id && isPlaying;
   }
 
   return { handlePlay, isThisBeatPlaying };

@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,32 +15,83 @@ import {
   CardTitle,
   Input,
   Label,
-  GoogleIcon,
 } from "@/components/ui";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  signupSchema,
-  type SignupFormData,
-} from "@/features/auth/schemas/auth.schemas";
+import { type SignupFormData } from "@/features/auth/schemas/auth.schemas";
+import { signupFormSchema } from "@/features/auth/schemas/signup-form.schema";
 import PhoneInput from "react-phone-number-input";
+import { signupAction } from "../actions/auth.actions";
+import { safeNextPath } from "../core/redirect";
+import { GoogleAuthButton } from "./google-auth-button";
 
 type SignUpFormProps = {
+  // Si se pasa, el formulario no navega: el contenedor decide qué hacer (checkout)
   onSuccess?: () => void;
+  // Ruta interna a la que se vuelve después del registro (?next=)
+  next?: string;
 };
 
-export function SignUpForm({ onSuccess }: SignUpFormProps) {
+export function SignUpForm({ onSuccess, next }: SignUpFormProps) {
+  const router = useRouter();
+  const nextPath = safeNextPath(next);
+  // Email al que se envió la confirmación (cuando Supabase la exige)
+  const [confirmationSentTo, setConfirmationSentTo] = useState<string | null>(
+    null,
+  );
+
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignupFormData>({
-    resolver: zodResolver(signupSchema),
+    resolver: zodResolver(signupFormSchema),
   });
+
   async function onSubmit(data: SignupFormData) {
-    // data ya está validado y tipado aquí
-    // await authService.signup(data)
+    const result = await signupAction(data, nextPath);
+    if (result.error !== null) {
+      setError("root", { message: result.error });
+      return;
+    }
+
+    // Sin sesión todavía: hay que confirmar el email antes de entrar
+    if (result.data.needsEmailConfirmation) {
+      setConfirmationSentTo(data.email);
+      return;
+    }
+
+    if (onSuccess) {
+      onSuccess();
+      return;
+    }
+    router.replace(nextPath);
+    router.refresh();
+  }
+
+  if (confirmationSentTo) {
+    return (
+      <Card className="dark w-full bg-black z-10">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <MailCheck className="size-5 text-amber-400" />
+            Check your email
+          </CardTitle>
+          <CardDescription>
+            We sent a confirmation link to{" "}
+            <span className="text-foreground">{confirmationSentTo}</span>. Open
+            it to activate your account.
+          </CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <Button variant="link" asChild className="px-0">
+            <Link href="/login">Back to login</Link>
+          </Button>
+        </CardFooter>
+      </Card>
+    );
   }
 
   return (
@@ -49,7 +103,15 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
         </CardDescription>
         <CardAction>
           <Button variant="link" asChild>
-            <Link href="/login">Sign In</Link>
+            <Link
+              href={
+                nextPath === "/"
+                  ? "/login"
+                  : `/login?next=${encodeURIComponent(nextPath)}`
+              }
+            >
+              Sign In
+            </Link>
           </Button>
         </CardAction>
       </CardHeader>
@@ -63,6 +125,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
                 id="name"
                 type="text"
                 placeholder="Juan Esteban"
+                autoComplete="name"
                 required
                 {...register("name")}
               />
@@ -78,6 +141,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
                 id="email"
                 type="email"
                 placeholder="esteban@gmail.com"
+                autoComplete="email"
                 required
                 {...register("email")}
               />
@@ -115,6 +179,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
               <Input
                 id="password"
                 type="password"
+                autoComplete="new-password"
                 required
                 {...register("password")}
               />
@@ -129,6 +194,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
               <Input
                 id="confirmPassword"
                 type="password"
+                autoComplete="new-password"
                 required
                 {...register("confirmPassword")}
               />
@@ -138,6 +204,12 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
                 </p>
               )}
             </div>
+
+            {errors.root && (
+              <p role="alert" className="text-sm text-destructive">
+                {errors.root.message}
+              </p>
+            )}
           </div>
         </CardContent>
 
@@ -145,10 +217,7 @@ export function SignUpForm({ onSuccess }: SignUpFormProps) {
           <Button type="submit" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? "Creating account..." : "Create account"}
           </Button>
-          <Button variant="outline" className="w-full" type="button">
-            Sign up with Google
-            <GoogleIcon />
-          </Button>
+          <GoogleAuthButton label="Sign up with Google" next={nextPath} />
         </CardFooter>
       </form>
     </Card>

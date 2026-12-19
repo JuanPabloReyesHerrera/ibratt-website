@@ -29,7 +29,7 @@ export function SpotifySection({ spotifyUrl }: SpotifyProps) {
             <h2
               className="leading-[0.86] text-white uppercase shrink-0"
               style={{
-                fontFamily: "'Bebas Neue', 'Anton', 'Impact', sans-serif",
+                fontFamily: "var(--font-bebas), 'Impact', sans-serif",
                 fontSize: "clamp(1.5rem, 13vw, 5.5rem)",
                 letterSpacing: "0.02em",
               }}
@@ -44,7 +44,7 @@ export function SpotifySection({ spotifyUrl }: SpotifyProps) {
               <span
                 className="text-white/25 tabular-nums"
                 style={{
-                  fontFamily: "'Cormorant Garamond', 'Georgia', serif",
+                  fontFamily: "var(--font-cormorant), Georgia, serif",
                   fontSize: "clamp(0.7rem, 1.5vw, 0.85rem)",
                   fontStyle: "italic",
                 }}
@@ -76,7 +76,7 @@ export function SpotifySection({ spotifyUrl }: SpotifyProps) {
                 <span
                   className="hidden sm:block text-amber-400/35 w-5 shrink-0 tabular-nums select-none"
                   style={{
-                    fontFamily: "'Cormorant Garamond', 'Georgia', serif",
+                    fontFamily: "var(--font-cormorant), Georgia, serif",
                     fontSize: "0.75rem",
                     fontStyle: "italic",
                   }}

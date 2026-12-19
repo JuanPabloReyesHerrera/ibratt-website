@@ -43,5 +43,18 @@ next-env.d.ts
 # Archivos de prueba de audio
 public/audio/
 
-# Configuraciones locales del editor
-.vscode/
+# Configuraciones locales del editor (tasks.json sí se versiona: abre los chats)
+.vscode/*
+!.vscode/tasks.json
+
+# Maquetas privadas (se suben a Supabase Storage, no al repo)
+/private/
+
+# La plantilla de variables de entorno sí se versiona
+!.env.example
+
+# Cachés y temporales dentro del repo (límite de carpeta)
+/.cache/
+
+# Permisos locales de Claude Code
+.claude/settings.local.json

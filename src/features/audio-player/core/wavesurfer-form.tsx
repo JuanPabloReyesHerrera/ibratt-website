@@ -126,7 +126,7 @@ export function WaveSurferForm() {
 
     wavesurferRef.current = ws;
     // Pasa la referencia al store para que otros componentes puedan controlar el player
-    setWavesurfer(wavesurferRef as React.MutableRefObject<WaveSurfer>);
+    setWavesurfer(wavesurferRef);
 
     // Cleanup: destruye WaveSurfer al desmontar
     return () => {

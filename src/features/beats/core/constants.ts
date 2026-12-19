@@ -1,19 +1,6 @@
-// components/beats/beats-filter.config.ts
+// Portada que se usa cuando un beat no tiene cover_path
+export const DEFAULT_BEAT_COVER = "/assets/portada-beat-1.jpg";
 
-export const GENRES = [
-  "trap",
-  "detroit",
-  "reggaeton",
-  "afrobeat",
-  "drumless",
-  "drill",
-  "rnb",
-  "jersey club",
-  "boom bap",
-  "lo-fi",
-] as const;
-
-export type Genre = (typeof GENRES)[number];
-
-// Cuando conectes la DB, este array vendrá de una query tipo:
-// const genres = await db.selectDistinct({ genre: beats.genre }).from(beats)
+// Buckets de Supabase Storage
+export const BEATS_COVER_BUCKET = "beats-cover";
+export const BEATS_MP3_BUCKET = "beats-mp3";

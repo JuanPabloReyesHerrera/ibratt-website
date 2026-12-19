@@ -1,0 +1,415 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ORQUESTADOR · Crear",
+      "type": "shell",
+      "command": "claude -n ORQUESTADOR",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BEATS · Crear",
+      "type": "shell",
+      "command": "claude -n BEATS",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/beats"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PLAYER · Crear",
+      "type": "shell",
+      "command": "claude -n PLAYER",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/audio-player"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "AUTH · Crear",
+      "type": "shell",
+      "command": "claude -n AUTH",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/auth"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CHECKOUT · Crear",
+      "type": "shell",
+      "command": "claude -n CHECKOUT",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/checkout"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CONTACT · Crear",
+      "type": "shell",
+      "command": "claude -n CONTACT",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/contact"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PORTALS · Crear",
+      "type": "shell",
+      "command": "claude -n PORTALS",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/artist"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BASE · Crear",
+      "type": "shell",
+      "command": "claude -n BASE",
+      "options": {
+        "cwd": "${workspaceFolder}/src/shared"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "Chats: crear (primera vez)",
+      "dependsOn": [
+        "ORQUESTADOR · Crear",
+        "BEATS · Crear",
+        "PLAYER · Crear",
+        "AUTH · Crear",
+        "CHECKOUT · Crear",
+        "CONTACT · Crear",
+        "PORTALS · Crear",
+        "BASE · Crear"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "ORQUESTADOR · Retomar",
+      "type": "shell",
+      "command": "claude --resume ORQUESTADOR",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BEATS · Retomar",
+      "type": "shell",
+      "command": "claude --resume BEATS",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/beats"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PLAYER · Retomar",
+      "type": "shell",
+      "command": "claude --resume PLAYER",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/audio-player"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "AUTH · Retomar",
+      "type": "shell",
+      "command": "claude --resume AUTH",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/auth"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CHECKOUT · Retomar",
+      "type": "shell",
+      "command": "claude --resume CHECKOUT",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/checkout"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CONTACT · Retomar",
+      "type": "shell",
+      "command": "claude --resume CONTACT",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/contact"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PORTALS · Retomar",
+      "type": "shell",
+      "command": "claude --resume PORTALS",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/artist"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BASE · Retomar",
+      "type": "shell",
+      "command": "claude --resume BASE",
+      "options": {
+        "cwd": "${workspaceFolder}/src/shared"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "Chats: retomar",
+      "dependsOn": [
+        "ORQUESTADOR · Retomar",
+        "BEATS · Retomar",
+        "PLAYER · Retomar",
+        "AUTH · Retomar",
+        "CHECKOUT · Retomar",
+        "CONTACT · Retomar",
+        "PORTALS · Retomar",
+        "BASE · Retomar"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "ORQUESTADOR · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat ORQUESTADOR: claude --resume ORQUESTADOR' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BEATS · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat BEATS: claude --resume BEATS' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/beats"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PLAYER · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat PLAYER: claude --resume PLAYER' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/audio-player"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "AUTH · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat AUTH: claude --resume AUTH' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/auth"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CHECKOUT · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat CHECKOUT: claude --resume CHECKOUT' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/checkout"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "CONTACT · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat CONTACT: claude --resume CONTACT' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/contact"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "PORTALS · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat PORTALS: claude --resume PORTALS' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/features/artist"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "BASE · Terminal",
+      "type": "shell",
+      "command": "echo 'Chat BASE: claude --resume BASE' && exec $SHELL",
+      "options": {
+        "cwd": "${workspaceFolder}/src/shared"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "Chats: terminal",
+      "dependsOn": [
+        "ORQUESTADOR · Terminal",
+        "BEATS · Terminal",
+        "PLAYER · Terminal",
+        "AUTH · Terminal",
+        "CHECKOUT · Terminal",
+        "CONTACT · Terminal",
+        "PORTALS · Terminal",
+        "BASE · Terminal"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "App: servidor de desarrollo (puerto 3000)",
+      "type": "shell",
+      "command": "export ROOT=\"$(git rev-parse --show-toplevel)\" TMPDIR=\"$(git rev-parse --show-toplevel)/.cache/tmp\" XDG_CACHE_HOME=\"$(git rev-parse --show-toplevel)/.cache/xdg\" XDG_STATE_HOME=\"$(git rev-parse --show-toplevel)/.cache/state\" npm_config_cache=\"$(git rev-parse --show-toplevel)/.cache/npm\" npm_config_store_dir=\"$(git rev-parse --show-toplevel)/.cache/pnpm-store\" NEXT_TELEMETRY_DISABLED=1 && mkdir -p \"$TMPDIR\" \"$XDG_CACHE_HOME\" \"$XDG_STATE_HOME\" && pnpm dev --port 3000",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "App: check completo",
+      "type": "shell",
+      "command": "export ROOT=\"$(git rev-parse --show-toplevel)\" TMPDIR=\"$(git rev-parse --show-toplevel)/.cache/tmp\" XDG_CACHE_HOME=\"$(git rev-parse --show-toplevel)/.cache/xdg\" XDG_STATE_HOME=\"$(git rev-parse --show-toplevel)/.cache/state\" npm_config_cache=\"$(git rev-parse --show-toplevel)/.cache/npm\" npm_config_store_dir=\"$(git rev-parse --show-toplevel)/.cache/pnpm-store\" NEXT_TELEMETRY_DISABLED=1 && mkdir -p \"$TMPDIR\" \"$XDG_CACHE_HOME\" \"$XDG_STATE_HOME\" && pnpm lint && pnpm test --run && pnpm exec tsc --noEmit",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "clear": true
+      }
+    }
+  ]
+}

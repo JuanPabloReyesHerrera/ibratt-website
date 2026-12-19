@@ -1,34 +1,37 @@
 "use client";
 
-import { usePlayerStore } from "@/features/audio-player/store/player-store";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui";
-import { type Beat } from "../core/beat.types";
-import { useEffect, useState } from "react";
-import { BEAT_LICENSE_PLANS, type BeatLicensePlan } from "../core/beat.license";
+import { getWhatsappUrl } from "@/config/site";
 import { useCartStore } from "@/features/cart/store/useCartStore";
-import { useShallow } from "zustand/shallow";
+import { type Beat as BeatType } from "../core/beat.types";
+import {
+  getBeatLicensePlans,
+  type BeatLicensePlan,
+} from "../core/beat.license";
+import { useBeatPlayer } from "../hooks/use-beat-player";
 import { BeatCard } from "./ui/beat-card";
 import { LicenseSelector } from "./license-selector";
 
 type BeatProps = {
-  id: string;
+  // El beat llega del servidor (getBeatById): funciona con links directos
+  beat: BeatType;
 };
 
-export function Beat({ id }: BeatProps) {
-  const { playlist } = usePlayerStore(
-    useShallow((state) => ({
-      playlist: state.playlist,
-    })),
-  );
-
-  const beat = playlist.find((beat) => beat.id === id);
+export function Beat({ beat }: BeatProps) {
   const router = useRouter();
   const addItem = useCartStore((state) => state.addItem);
+  const { handlePlay, isThisBeatPlaying } = useBeatPlayer();
+
+  // Licencias con precio en la base de datos para este beat
+  const plans = useMemo(() => getBeatLicensePlans(beat), [beat]);
   const [selectedPlan, setSelectedPlan] = useState<BeatLicensePlan | null>(
     null,
   );
+
   useEffect(() => {
     const timer = setTimeout(() => {
       window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
@@ -36,21 +39,16 @@ export function Beat({ id }: BeatProps) {
     return () => clearTimeout(timer);
   }, []);
 
-  if (!beat) {
-    return <p className="text-zinc-500 p-6">Beat no encontrado.</p>;
-  }
-
   const handleContinue = () => {
     if (!selectedPlan) return;
-    // Pasas el beatId y la licencia elegida al checkout por query params
-    // (o por un store ligero si prefieres evitar la URL)
+    // Guarda la licencia elegida en el carrito y pasa al checkout
     addItem({
       productId: beat.id,
-      licenseId: selectedPlan,
       name: beat.name,
-      price: selectedPlan.price,
+      cover: beat.cover,
+      plan: selectedPlan,
     });
-    router.push(`/checkout?productId=${beat.id}&licenseId=${selectedPlan.id}`);
+    router.push("/checkout");
   };
 
   return (
@@ -80,7 +78,12 @@ export function Beat({ id }: BeatProps) {
       <main className="max-w-5xl mx-auto px-6 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-10 lg:gap-16">
           {/* ── Left: product card (sticky en desktop) ── */}
-          <BeatCard beat={beat} selectedPlan={selectedPlan} />
+          <BeatCard
+            beat={beat}
+            selectedPlan={selectedPlan}
+            isPlaying={isThisBeatPlaying(beat.id)}
+            onPlay={() => handlePlay(beat.id)}
+          />
 
           {/* ── Right: checkout flow ── */}
           <div className="relative bg-linear-to-t from-zinc-950 from-50% via-zinc-950 via-90%">
@@ -95,23 +98,49 @@ export function Beat({ id }: BeatProps) {
                 </p>
               </div>
 
-              <LicenseSelector
-                plans={BEAT_LICENSE_PLANS}
-                selectedPlanId={selectedPlan?.id ?? null}
-                onSelect={(planId) =>
-                  setSelectedPlan(
-                    BEAT_LICENSE_PLANS.find((p) => p.id === planId) ?? null,
-                  )
-                }
-              />
+              {plans.length > 0 ? (
+                <>
+                  <LicenseSelector
+                    plans={plans}
+                    selectedPlanId={selectedPlan?.id ?? null}
+                    onSelect={(planId) =>
+                      setSelectedPlan(
+                        plans.find((p) => p.id === planId) ?? null,
+                      )
+                    }
+                  />
 
-              <Button
-                onClick={handleContinue}
-                disabled={!selectedPlan}
-                className="w-full mt-6 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold py-6 text-base disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200"
-              >
-                Continuar
-              </Button>
+                  <Button
+                    onClick={handleContinue}
+                    disabled={!selectedPlan}
+                    className="w-full mt-6 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold py-6 text-base disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200"
+                  >
+                    Continuar
+                  </Button>
+                </>
+              ) : (
+                // Sin precios en la base de datos: se ofrece el contacto directo
+                <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-5 text-sm text-zinc-400">
+                  <p className="mb-4">
+                    Este beat todavía no tiene licencias a la venta en línea.
+                    Escríbeme y lo cuadramos.
+                  </p>
+                  <Button
+                    asChild
+                    className="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold"
+                  >
+                    <Link
+                      href={getWhatsappUrl(
+                        `Hola IBRATT, me interesa el beat "${beat.name}".`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Escribir por WhatsApp
+                    </Link>
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         </div>

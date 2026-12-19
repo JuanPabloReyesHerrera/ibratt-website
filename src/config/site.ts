@@ -1,9 +1,18 @@
+// Número de WhatsApp en formato local + indicativo de país (sin "+")
+const WHATSAPP = {
+  countryCode: "57",
+  number: "3209527366",
+} as const;
+
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP.countryCode}${WHATSAPP.number}`;
+
 export const siteConfig = {
   title: "Beatmaker and songwriter.",
   name: "Ibratt",
   description: "Crafting sounds that move the world.",
   logo: "🪬",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  contactEmail: "ibratt.prod@gmail.com",
   spotifyArtistId: process.env.SPOTIFY_ARTIST_ID ?? "",
   socialsMedia: {
     instagram: {
@@ -15,8 +24,8 @@ export const siteConfig = {
     },
 
     whatsapp: {
-      url: "",
-      number: "3209527366",
+      url: WHATSAPP_URL,
+      number: WHATSAPP.number,
       className:
         "bg-gradient-to-b from-green-700 via-green-400 to-green-500 text-white",
     },
@@ -38,3 +47,9 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+// Link de WhatsApp con mensaje prellenado (opcional)
+export function getWhatsappUrl(message?: string): string {
+  if (!message) return WHATSAPP_URL;
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+}

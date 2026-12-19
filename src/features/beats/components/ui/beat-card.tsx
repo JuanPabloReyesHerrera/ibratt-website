@@ -3,13 +3,21 @@ import { Overlay } from "@/shared/components";
 import { PlayButton } from "@/shared/components";
 import { MetaChip } from "./meta-chip";
 import type { Beat, BeatLicensePlan } from "@/features/beats/core";
+import { formatPrice } from "@/lib/utils";
 
 type BeatCardProps = {
   beat: Beat;
   selectedPlan: BeatLicensePlan | null;
+  isPlaying?: boolean;
+  onPlay?: () => void;
 };
 
-export function BeatCard({ beat, selectedPlan }: BeatCardProps) {
+export function BeatCard({
+  beat,
+  selectedPlan,
+  isPlaying = false,
+  onPlay,
+}: BeatCardProps) {
   return (
     <div className="sticky top-8 animate-in fade-in slide-in-from-left-50 duration-500">
       {/* Cover art */}
@@ -45,7 +53,13 @@ export function BeatCard({ beat, selectedPlan }: BeatCardProps) {
           </span>
         </div>
         <div className="dark absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <PlayButton isPlaying="" size={22} svgSize={16} variant="outline" />
+          <PlayButton
+            isPlaying={isPlaying}
+            onClick={onPlay}
+            size={22}
+            svgSize={16}
+            variant="outline"
+          />
         </div>
       </div>
 
@@ -80,7 +94,7 @@ export function BeatCard({ beat, selectedPlan }: BeatCardProps) {
           <div className="flex justify-between items-center text-sm">
             <span className="text-zinc-500">Precio</span>
             <span className="text-amber-400 font-semibold text-base">
-              ${selectedPlan.price.toFixed(2)}
+              {formatPrice(selectedPlan.price)}
             </span>
           </div>
         )}

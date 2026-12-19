@@ -11,9 +11,16 @@ type Props = {
   mode: AuthMode;
   onModeChange: (mode: AuthMode) => void;
   onSuccess: () => void; // Llama a esto cuando auth sea exitosa → avanza al siguiente paso
+  // Ruta a la que vuelve Google OAuth (sale del sitio y regresa)
+  next?: string;
 };
 
-export function CheckoutAuthStep({ mode, onModeChange, onSuccess }: Props) {
+export function CheckoutAuthStep({
+  mode,
+  onModeChange,
+  onSuccess,
+  next = "/checkout",
+}: Props) {
   return (
     <div>
       {/* Header */}
@@ -33,6 +40,7 @@ export function CheckoutAuthStep({ mode, onModeChange, onSuccess }: Props) {
         {(["signup", "login"] as AuthMode[]).map((m) => (
           <button
             key={m}
+            type="button"
             onClick={() => onModeChange(m)}
             className={cn(
               "flex-1 py-2 rounded-md text-sm font-medium transition-all duration-200",
@@ -48,9 +56,9 @@ export function CheckoutAuthStep({ mode, onModeChange, onSuccess }: Props) {
 
       {/* Form */}
       {mode === "signup" ? (
-        <SignUpForm onSuccess={onSuccess} />
+        <SignUpForm onSuccess={onSuccess} next={next} />
       ) : (
-        <LoginForm onSuccess={onSuccess} />
+        <LoginForm onSuccess={onSuccess} next={next} />
       )}
     </div>
   );

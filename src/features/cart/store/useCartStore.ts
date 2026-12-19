@@ -1,13 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { BeatLicensePlan } from "@/features/beats/core/beat.license";
+import type { CartItem } from "../core/cart.types";
+import { CART_STORAGE_VERSION, migrateCart } from "../core/cart.migrations";
 
-interface CartItem {
-  productId: string;
-  licenseId: BeatLicensePlan;
-  name: string;
-  price: number;
-}
+export type { CartItem } from "../core/cart.types";
 
 type CartStore = {
   items: CartItem[];
@@ -22,6 +18,7 @@ export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
+      // Un beat solo puede estar una vez: elegir otra licencia reemplaza la anterior
       addItem: (item) =>
         set((state) => ({
           items: [
@@ -34,9 +31,15 @@ export const useCartStore = create<CartStore>()(
           items: state.items.filter((i) => i.productId !== productId),
         })),
       clear: () => set({ items: [] }),
-      total: () => get().items.reduce((sum, i) => sum + i.licenseId.price, 0),
+      total: () => get().items.reduce((sum, i) => sum + i.plan.price, 0),
       count: () => get().items.length,
     }),
-    { name: "ibratt-cart", partialize: (state) => ({ items: state.items }) },
+    {
+      name: "ibratt-cart",
+      // version + migrate: evita corromper carritos viejos al cambiar CartItem
+      version: CART_STORAGE_VERSION,
+      migrate: migrateCart,
+      partialize: (state) => ({ items: state.items }),
+    },
   ),
 );

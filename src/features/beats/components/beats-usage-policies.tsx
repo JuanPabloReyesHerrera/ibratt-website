@@ -65,7 +65,7 @@ export function UsagePolicies() {
         <p
           className="mt-5 leading-relaxed animate-in fade-in-0 duration-300"
           style={{
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontFamily: "var(--font-cormorant), Georgia, serif",
             fontSize: "0.8rem",
             lineHeight: "1.8",
             color: "rgba(255,255,255,0.28)",

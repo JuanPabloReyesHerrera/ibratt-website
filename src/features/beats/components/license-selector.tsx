@@ -1,5 +1,5 @@
 import { BeatLicensePlan } from "../core";
-import { cn } from "@/lib/utils";
+import { cn, formatPrice } from "@/lib/utils";
 import { Check } from "lucide-react";
 
 // Mapa de estilos visuales para cada tipo de badge de licencia
@@ -34,6 +34,8 @@ export function LicenseSelector({
         return (
           <button
             key={plan.id}
+            type="button"
+            aria-pressed={isSelected}
             onClick={() => onSelect(plan.id)}
             className={cn(
               "w-full h-fit text-left rounded-xl border p-4 transition-all duration-200",
@@ -107,7 +109,7 @@ export function LicenseSelector({
                     isSelected ? "text-amber-400" : "text-zinc-400",
                   )}
                 >
-                  ${plan.price.toFixed(2)}
+                  {formatPrice(plan.price)}
                 </span>
               </div>
             </div>

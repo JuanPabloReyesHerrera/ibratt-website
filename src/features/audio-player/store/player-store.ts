@@ -1,4 +1,6 @@
 import { create } from "zustand";
+import type { RefObject } from "react";
+import type WaveSurfer from "wavesurfer.js";
 import { Beat } from "@/features/beats/core/beat.types";
 
 /**
@@ -10,6 +12,9 @@ type PlayerState = {
 
   /** Lista de beats cargados en el reproductor */
   playlist: Beat[];
+
+  /** true cuando la playlist ya se cargó (aunque venga vacía) */
+  isLoaded: boolean;
 
   /** Índice del beat que se está reproduciendo actualmente */
   currentIndex: number;
@@ -39,7 +44,7 @@ type PlayerState = {
    * Referencia mutable a la instancia de WaveSurfer.
    * Se usa para controlar la reproducción directamente sobre el visualizador de audio.
    */
-  wavesurfer: React.MutableRefObject<any> | null;
+  wavesurfer: RefObject<WaveSurfer | null> | null;
 
   // --- ACCIONES ---
 
@@ -50,7 +55,7 @@ type PlayerState = {
   setPlaylist: (beats: Beat[]) => void;
 
   /** Registra la referencia de WaveSurfer en el store */
-  setWavesurfer: (ref: React.MutableRefObject<any>) => void;
+  setWavesurfer: (ref: RefObject<WaveSurfer | null>) => void;
 
   /** Alterna entre reproducir y pausar el beat actual */
   togglePlay: () => void;
@@ -95,6 +100,7 @@ type PlayerState = {
 export const usePlayerStore = create<PlayerState>((set, get) => ({
   // --- VALORES INICIALES ---
   playlist: [],
+  isLoaded: false,
   currentIndex: 0,
   isPlaying: false,
   volume: 80,
@@ -119,7 +125,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
   },
 
   /** Carga una nueva playlist y reinicia el índice al primer beat */
-  setPlaylist: (beats) => set({ playlist: beats, currentIndex: 0 }),
+  setPlaylist: (beats) =>
+    set({ playlist: beats, currentIndex: 0, isLoaded: true }),
 
   /** Guarda la referencia de WaveSurfer para poder controlarlo desde el store */
   setWavesurfer: (ref) => set({ wavesurfer: ref }),
@@ -146,6 +153,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
    */
   next: () => {
     const { currentIndex, playlist } = get();
+    if (playlist.length === 0) return;
     const nextIndex = (currentIndex + 1) % playlist.length;
     set({ currentIndex: nextIndex, isPlaying: true });
   },
@@ -158,9 +166,9 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
    */
   previous: () => {
     const { currentIndex, playlist, currentTime, wavesurfer } = get();
+    if (playlist.length === 0) return;
 
     if (currentTime > 3) {
-      console.log(currentTime);
       set({ currentTime: 0 });
       if (wavesurfer && wavesurfer?.current) wavesurfer.current.setTime(0);
     } else {
@@ -181,8 +189,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
 
   /**
    * Retrocede 15 segundos en el beat actual.
-   * Si el resultado es negativo, se clampea en 0 gracias a Math.min con la duración
-   * (nota: debería usarse Math.max para el límite inferior; este es un posible bug).
+   * Si el resultado es negativo, se clampea en 0 con Math.max.
    */
   setSkipBack: () => {
     const { wavesurfer } = get();
@@ -191,7 +198,6 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     if (!ws) return;
 
     const currentTime = ws.getCurrentTime();
-    const duration = ws.getDuration();
     const newTime = Math.max(0, currentTime - 15);
 
     ws.setTime(newTime);

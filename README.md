@@ -18,7 +18,8 @@ El objetivo principal de esta plataforma es centralizar la marca IBRATT, ofrecie
 - **Framework:** Next.js 16 (App Router) / React 19
 - **Estilos:** Tailwind CSS v4, Shadcn UI, Radix UI
 - **Base de Datos:** PostgreSQL + Drizzle ORM
-- **Pagos:** Stripe (Stripe.js & Stripe Node)
+- **Auth, Storage y DB:** Supabase (Auth + Storage + PostgreSQL)
+- **Pagos:** pedido por WhatsApp mientras se elige pasarela (Stripe no acepta cuentas registradas en Colombia)
 
 ---
 
@@ -57,10 +58,45 @@ Para asegurar que la lógica de negocio (como el cálculo de precios, el manejo 
 
 ## 💻 Instalación y Desarrollo Local
 
-Asegúrate de tener instalado Node.js (>=20.0.0) y `pnpm`.
+Asegúrate de tener instalado Node.js 24.x y `pnpm`.
 
 **1. Clonar el repositorio e instalar dependencias:**
 
 ```bash
 pnpm install
+```
+
+**2. Variables de entorno:** copia `.env.example` a `.env.local` y llénalo.
+
+```bash
+cp .env.example .env.local
+pnpm dev
+```
+
+---
+
+## ⚙️ Configuración de Supabase
+
+1. **SQL:** ejecuta `supabase/sql/roles-y-maquetas.sql` en Supabase → SQL Editor. Crea la tabla `profiles` (si no existe) con RLS, el bucket privado `artist-demos` y su policy.
+2. **Roles:** registra las cuentas del productor y del artista en `/signup` y asígnales rol con los `insert` comentados del mismo archivo. `/producer` exige rol `producer`; `/artist` exige `artist` o `producer`.
+3. **Maquetas:** sube los archivos de `private/my-ref` (no se versiona) al bucket `artist-demos` desde Supabase → Storage.
+4. **Auth → URL Configuration:** pon tu dominio en *Site URL* y agrega `http://localhost:3000/**` y `https://TU-DOMINIO/**` en *Redirect URLs*. Si la URL no está permitida, Supabase redirige al *Site URL* y el login parece fallar.
+5. **Google:** activa el proveedor en Auth → Providers (necesita Client ID y Secret de Google Cloud).
+6. **Plantillas de email (recomendado):** para que los links de confirmación y recuperación funcionen aunque se abran en otro dispositivo, en Auth → Email Templates usa:
+   - *Confirm signup:* `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/`
+   - *Reset password:* `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/update-password`
+
+   Con las plantillas por defecto también funciona (`/auth/callback`), pero solo si el link se abre en el mismo navegador.
+
+## 📬 Formulario de contacto
+
+Usa la API de Resend (`RESEND_API_KEY`). Mientras no verifiques un dominio en Resend, el remitente por defecto (`onboarding@resend.dev`) solo puede enviar al correo de tu cuenta de Resend: pon ese correo en `CONTACT_EMAIL`.
+
+## 🧪 Scripts
+
+```bash
+pnpm dev      # desarrollo
+pnpm build    # build de producción
+pnpm lint     # ESLint
+pnpm test     # Vitest
 ```

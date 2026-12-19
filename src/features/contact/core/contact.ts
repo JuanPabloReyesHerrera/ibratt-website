@@ -17,6 +17,8 @@ export interface ContactFormData {
   email: string;
   subject: ContactSubject;
   message: string;
+  // Honeypot anti-spam: campo oculto que una persona nunca llena
+  website?: string;
 }
 
 // Estado del ciclo de vida del envío

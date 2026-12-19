@@ -1,6 +1,8 @@
 // lib/validators/auth.schemas.ts
+// Schemas compartidos por formularios (cliente) y server actions (servidor).
+// No importar aquí librerías de UI: este archivo también corre en el servidor.
+// La validación del teléfono con react-phone-number-input está en signup-form.schema.ts
 import { z } from "zod";
-import { isValidPhoneNumber } from "react-phone-number-input";
 
 export const signupSchema = z
   .object({
@@ -9,7 +11,7 @@ export const signupSchema = z
     phone: z
       .string()
       .min(1, "Phone number is required")
-      .refine(isValidPhoneNumber, "Invalid phone number"),
+      .max(32, "Invalid phone number"),
     password: z.string().min(8, "Password must be at least 8 characters"),
     confirmPassword: z.string(),
   })
@@ -27,3 +29,23 @@ export const loginSchema = z.object({
 });
 
 export type LoginFormData = z.infer<typeof loginSchema>;
+
+// ── Recuperar contraseña ───────────────────────────────────────────────────────
+export const forgotPasswordSchema = z.object({
+  email: z.string().email("Invalid email address"),
+});
+
+export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
+
+// ── Nueva contraseña (después del link de recuperación) ───────────────────────
+export const updatePasswordSchema = z
+  .object({
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export type UpdatePasswordFormData = z.infer<typeof updatePasswordSchema>;

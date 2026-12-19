@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
 
 export const metadata = {
-  title: `Reset Password | ${siteConfig.name}`,
+  title: "Reset Password",
 };
 
 export default function ForgotPasswordPage() {
